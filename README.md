@@ -1,32 +1,24 @@
-# C-Course-Assembler-Project
-The final assignment (#14) of the C course (20465) at The Open University.  
+# Assembler Project
 
-This project is based on the **_preprocessor-pass_** and ont the **_two-pass assembler_** model.  
-**Note:** the computer model for this project and the given assembly language are **imaginary**.
+A two-pass assembler written in C for an imaginary computer and assembly language. This is the final assignment (#14) of the Open University's C course (20465).
 
-## Getting Started
+## How it works
 
-The project was coded and compiled using Ubuntu, but it may run on all Linux versions.
+The assembler expands macros from an `.as` source file into an `.am` intermediate file, then runs a first pass followed by a second pass.
 
-### Usage
+`assembler.c` coordinates the stages; `macro.c`, `first_pass.c` and `second_pass.c` implement them. The first pass builds symbol and memory information. Supporting functions and definitions are in `assisting_functions.c`, `fixed_tables.c` and the headers.
 
-Use makefile to compile the project like this:
-```
->   make
-```
+## Build and run
 
-After preparing assembly files **with an `.as` extension**, open *terminal* and pass file names as arguments (without the file extensions) as following:
+The project was developed and compiled on Ubuntu. The makefile uses GCC and make. From the project directory, run `make` to build the `assembler` executable.
 
-As for the files x.as, y.as, hello.as we will run:
-```
->   assembler x y hello
-```
-The assembler will generate output files with the same filenames and the following extensions:  
-- `.ob` - Object file
-- `.ent` - Entries file
-- `.ext` - Externals file
+Put an assembly source file such as `example_project.as` in the working directory, then run `./assembler example_project`. The current entry point reads only the first filename argument; run the program separately for each source file.
 
-An example of input and output files can be found under the 'tests' folder.
+Depending on the input, the assembler produces an object file (`.ob`) and entry (`.ent`) or external (`.ext`) files. The macro-expanded intermediate file has the `.am` extension.
+
+## Examples
+
+The [Tests](Tests) directory contains examples with macros, errors and long lines. Some include saved output files for comparison. Copy an `.as` example to the working directory before running it, so the stored files remain unchanged.
 
 ## Hardware
 - CPU
